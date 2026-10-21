@@ -30,7 +30,7 @@ mkdir -p "$DEB_DIR"
 
 echo "Fetching RStudio download URLs..."
 
-RSTUDIO_PAGE=$(curl -fsSL "https://docs.posit.co/ide/user/#rstudio-ide-oss-downloads")
+RSTUDIO_PAGE=$(curl -fsSL "https://docs.posit.co/ide/user/download.html")
 
 RSTUDIO_DEB_URL=$(echo "$RSTUDIO_PAGE" | grep -oE 'https://[^" ]+rstudio-[^" ]+-amd64\.deb' | head -n1)
 [ -n "$RSTUDIO_DEB_URL" ] || die "Could not find RStudio amd64 .deb URL"

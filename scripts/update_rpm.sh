@@ -69,7 +69,7 @@ mkdir -p "$RPM_X86_DIR" "$RPM_ARM_DIR"
 
 echo "Fetching RStudio download URLs..."
 
-RSTUDIO_PAGE=$(curl -fsSL "https://docs.posit.co/ide/user/#rstudio-ide-oss-downloads")
+RSTUDIO_PAGE=$(curl -fsSL "https://docs.posit.co/ide/user/download.html")
 
 RSTUDIO_RPM_URL=$(echo "$RSTUDIO_PAGE" | grep -oE 'https://[^" ]+rhel[0-9]*/x86_64/rstudio-[^" ]+\.rpm' | head -n1)
 [ -n "$RSTUDIO_RPM_URL" ] || die "Could not find RStudio x86_64 .rpm URL"
