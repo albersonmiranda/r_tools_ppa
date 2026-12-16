@@ -78,11 +78,13 @@ download_to "$RSTUDIO_RPM_URL" "$RPM_X86_DIR/$(basename "$RSTUDIO_RPM_URL")" "RS
 
 echo "Fetching Quarto release info..."
 
-QUARTO_API="https://api.github.com/repos/quarto-dev/quarto-cli/releases/latest"
-QUARTO_VERSION=$(curl -s "$QUARTO_API" | jq -r '.tag_name')
+QUARTO_API="https://api.github.com/repos/quarto-dev/quarto-cli/releases?per_page=100"
+QUARTO_VERSION=$(curl -fsSL "$QUARTO_API" | jq -er '
+    [.[] | select(.draft == false) | . as $release |
+     select(any($release.assets[]?; .name == ("quarto-" + ($release.tag_name | sub("^v"; "")) + "-linux-amd64.tar.gz")))]
+    | first | .tag_name
+') || die "Could not find a published Quarto release with a Linux amd64 tarball"
 QUARTO_VERSION_NO_V=${QUARTO_VERSION#v}
-
-[ -n "$QUARTO_VERSION" ] || die "Could not read Quarto latest version"
 
 echo "Quarto latest version: $QUARTO_VERSION"
 
